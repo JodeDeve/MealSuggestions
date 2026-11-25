@@ -460,112 +460,110 @@ public class MealBuddy {
                 // Adobong Talong
                 "Step 1: Slice the eggplant and fry it until lightly browned. \nStep 2: Add crushed garlic, soy sauce, vinegar, and a little water. \nStep 3: Simmer for 8 to 10 minutes. \nStep 4: Serve with rice.\n"
             };
-
             String[] sources = { // sources
-                "Traditional Filipino home cooking", // Egg Tomato Scramble
-                "Traditional Filipino home cooking", // Tortang Talong
-                "Traditional Filipino home cooking", // Egg Rice
-                "Traditional Filipino home cooking", // Chicken Adobo
-                "Traditional Filipino home cooking", // Pork Adobo
-                "Traditional Filipino home cooking", // Corned Beef
-                "Traditional Filipino home cooking", // Sardines Meal
-                "Traditional Filipino home cooking", // HotSilog
-                "Traditional Filipino home cooking", // Luncheon Meat
-                "Traditional Filipino home cooking", // Pancit Canton
-                "Traditional Filipino home cooking", // Monggo
-                "Traditional Filipino home cooking", // Tuyo
-                "Traditional Filipino home cooking", // Cabbage Veggie Meal
-                "Traditional Filipino home cooking", // Tinola
-                "Traditional Filipino home cooking", // Sinigang
-                "Traditional Filipino home cooking", // Champorado
-                "Traditional Filipino home cooking", // Scrambled Egg
-                "Traditional Filipino home cooking", // Boiled Egg
-                "Traditional Filipino home cooking", // Sunny Side Up
-                "Traditional Filipino home cooking", // Onion Omelet
-                "Traditional Filipino home cooking", // Egg Drop Soup
-                "Traditional Filipino home cooking", // Creamy Scrambled Egg
-                "Traditional Filipino home cooking", // Egg Rice Bowl
-                "Traditional Filipino home cooking", // Ketchup Egg Rice
-                "Traditional Filipino home cooking", // Adobong Itlog
-                "Traditional Filipino home cooking", // Plain Instant Noodles
-                "Traditional Filipino home cooking", // Crunchy Noodle Snack
-                "Traditional Filipino home cooking", // Egg Noodle Soup
-                "Traditional Filipino home cooking", // Corned Beef Noodles
-                "Traditional Filipino home cooking", // Sardines Noodles
-                "Traditional Filipino home cooking", // Hotdog Noodles
-                "Traditional Filipino home cooking", // Luncheon Meat Noodles
-                "Traditional Filipino home cooking", // Sinigang Noodles
-                "Traditional Filipino home cooking", // Ginisang Kamatis
-                "Traditional Filipino home cooking", // Roasted Tomato
-                "Traditional Filipino home cooking", // Tomato Onion Salad
-                "Traditional Filipino home cooking", // Tomato Soup
-                "Traditional Filipino home cooking", // Caramelized Onion
-                "Traditional Filipino home cooking", // Toasted Garlic
-                "Traditional Filipino home cooking", // Lugaw
-                "Traditional Filipino home cooking", // Garlic Rice
-                "Traditional Filipino home cooking", // Arroz Caldo
-                "Traditional Filipino home cooking", // Sweet Milk Rice
-                "Traditional Filipino home cooking", // Fish Sauce Fried Rice
-                "Traditional Filipino home cooking", // Fried Chicken
-                "Traditional Filipino home cooking", // Nilagang Manok
-                "Traditional Filipino home cooking", // Pan-Grilled Chicken
-                "Traditional Filipino home cooking", // Garlic Pepper Chicken
-                "Traditional Filipino home cooking", // Soy Garlic Chicken
-                "Traditional Filipino home cooking", // Simple Tinola
-                "Traditional Filipino home cooking", // Fried Pork
-                "Traditional Filipino home cooking", // Nilagang Baboy
-                "Traditional Filipino home cooking", // Pan-Grilled Pork
-                "Traditional Filipino home cooking", // Garlic Pepper Pork
-                "Traditional Filipino home cooking", // Soy Garlic Pork
-                "Traditional Filipino home cooking", // Pork Cabbage Stir-fry
-                "Traditional Filipino home cooking", // Sinigang na Manok
-                "Traditional Filipino home cooking", // Sinigang na Gulay
-                "Traditional Filipino home cooking", // Toyo-Suka Dip
-                "Traditional Filipino home cooking", // Sinamak
-                "Traditional Filipino home cooking", // Quick Pickled Onion
-                "Traditional Filipino home cooking", // Toyo-Mansi Dip
-                "Traditional Filipino home cooking", // Patis-Calamansi Dip
-                "Traditional Filipino home cooking", // Calamansi Juice
-                "Traditional Filipino home cooking", // Adobong Hotdog
-                "Traditional Filipino home cooking", // Fried Hotdog
-                "Traditional Filipino home cooking", // Boiled Hotdog
-                "Traditional Filipino home cooking", // Hotdog Egg Scramble
-                "Traditional Filipino home cooking", // Hotdog Ketchup Rice
-                "Traditional Filipino home cooking", // Fried Luncheon Meat
-                "Traditional Filipino home cooking", // Crispy Luncheon Meat Cubes
-                "Traditional Filipino home cooking", // Luncheon Meat Omelet
-                "Traditional Filipino home cooking", // Crispy Corned Beef
-                "Traditional Filipino home cooking", // Corned Beef and Egg
-                "Traditional Filipino home cooking", // Cornsilog
-                "Traditional Filipino home cooking", // Corned Beef Cabbage
-                "Traditional Filipino home cooking", // Ginisang Sardinas
-                "Traditional Filipino home cooking", // Sardines Omelet
-                "Traditional Filipino home cooking", // Monggo Soup
-                "Traditional Filipino home cooking", // Sweet Monggo
-                "Traditional Filipino home cooking", // Monggo with Pork
-                "Traditional Filipino home cooking", // Monggo with Tuyo
-                "Traditional Filipino home cooking", // Fried Dried Fish
-                "Traditional Filipino home cooking", // Grilled Dried Fish
-                "Traditional Filipino home cooking", // Tuyo with Vinegar
-                "Traditional Filipino home cooking", // Tuyo Garlic Rice
-                "Traditional Filipino home cooking", // Boiled Cabbage
-                "Traditional Filipino home cooking", // Stir-fried Cabbage
-                "Traditional Filipino home cooking", // Cabbage Salad
-                "Traditional Filipino home cooking", // Cabbage Egg Stir-fry
-                "Traditional Filipino home cooking", // Cabbage with Fish Sauce
-                "Traditional Filipino home cooking", // Ginger Tea
-                "Traditional Filipino home cooking", // Salabat
-                "Traditional Filipino home cooking", // Warm Milk
-                "Traditional Filipino home cooking", // Sikwate
-                "Traditional Filipino home cooking", // Tablea Hot Chocolate
-                "Traditional Filipino home cooking", // Simple Champorado
-                "Traditional Filipino home cooking", // Inihaw na Talong
-                "Traditional Filipino home cooking", // Fried Eggplant
-                "Traditional Filipino home cooking", // Boiled Eggplant
-                "Traditional Filipino home cooking", // Ensaladang Talong
-                "Traditional Filipino home cooking" // Adobong Talong
-            };
-
+                "https://panlasangpinoy.com", // Egg Tomato Scramble
+                "https://panlasangpinoy.com", // Tortang Talong
+                "https://panlasangpinoy.com", // Egg Rice
+                "https://panlasangpinoy.com", // Chicken Adobo
+                "https://panlasangpinoy.com", // Pork Adobo
+                "https://www.cdo.com.ph", // Corned Bee f
+                "https://www.knorr.com/ph/tips-and-tricks/canned-sardines-recipes-under-100", // Sardines Meal
+                "https://panlasangpinoy.com", // HotSilog
+                "https://www.cdo.com", // Luncheon Meat
+                "https://panlasangpinoy.com", // Pancit Canton
+                "https://panlasangpinoy.com", // Monggo
+                "https://panlasangpinoy.com", // Tuyo
+                "https://panlasangpinoy.com", // Cabbage Veggie Meal
+                "https://panlasangpinoy.com", // Tinola
+                "https://panlasangpinoy.com", // Sinigang
+                "https://panlasangpinoy.com", // Champorado
+                "https://panlasangpinoy.com", // Scrambled Egg
+                "https://panlasangpinoy.com", // Boiled Egg
+                "https://panlasangpinoy.com", // Sunny Side Up
+                "https://panlasangpinoy.com", // Onion Omelet
+                "https://panlasangpinoy.com", // Egg Drop Soup
+                "https://panlasangpinoy.com", // Creamy Scrambled Egg
+                "https://panlasangpinoy.com", // Egg Rice Bowl
+                "https://panlasangpinoy.com", // Ketchup Egg Rice
+                "https://panlasangpinoy.com", // Adobong Itlog
+                "https://panlasangpinoy.com", // Plain Instant Noodles
+                "https://panlasangpinoy.com", // Crunchy Noodle Snack
+                "https://panlasangpinoy.com", // Egg Noodle Soup
+                "https://panlasangpinoy.com", // Corned Beef Noodles
+                "https://panlasangpinoy.com", // Sardines Noodles
+                "https://panlasangpinoy.com", // Hotdog Noodles
+                "https://panlasangpinoy.com", // Luncheon Meat Noodles
+                "https://panlasangpinoy.com", // Sinigang Noodles
+                "https://panlasangpinoy.com", // Ginisang Kamatis
+                "https://panlasangpinoy.com", // Roasted Tomato
+                "https://panlasangpinoy.com", // Tomato Onion Salad
+                "https://panlasangpinoy.com", // Tomato Soup
+                "https://panlasangpinoy.com", // Caramelized Onion
+                "https://panlasangpinoy.com", // Toasted Garlic
+                "https://panlasangpinoy.com", // Lugaw
+                "https://panlasangpinoy.com", // Garlic Rice
+                "https://panlasangpinoy.com", // Arroz Caldo
+                "https://panlasangpinoy.com", // Sweet Milk Rice
+                "https://panlasangpinoy.com", // Fish Sauce Fried Rice
+                "https://panlasangpinoy.com", // Fried Chicken
+                "https://panlasangpinoy.com", // Nilagang Manok
+                "https://panlasangpinoy.com", // Pan-Grilled Chicken
+                "https://panlasangpinoy.com", // Garlic Pepper Chicken
+                "https://panlasangpinoy.com", // Soy Garlic Chicken
+                "https://panlasangpinoy.com", // Simple Tinola
+                "https://panlasangpinoy.com", // Fried Pork
+                "https://panlasangpinoy.com", // Nilagang Baboy
+                "https://panlasangpinoy.com", // Pan-Grilled Pork
+                "https://panlasangpinoy.com", // Garlic Pepper Pork
+                "https://panlasangpinoy.com", // Soy Garlic Pork
+                "https://panlasangpinoy.com", // Pork Cabbage Stir-fry
+                "https://panlasangpinoy.com", // Sinigang na Manok
+                "https://panlasangpinoy.com", // Sinigang na Gulay
+                "https://panlasangpinoy.com", // Toyo-Suka Dip
+                "https://panlasangpinoy.com", // Sinamak
+                "https://panlasangpinoy.com", // Quick Pickled Onion
+                "https://panlasangpinoy.com", // Toyo-Mansi Dip
+                "https://panlasangpinoy.com", // Patis-Calamansi Dip
+                "https://panlasangpinoy.com", // Calamansi Juice
+                "https://panlasangpinoy.com", // Adobong Hotdog
+                "https://panlasangpinoy.com", // Fried Hotdog
+                "https://panlasangpinoy.com", // Boiled Hotdog
+                "https://panlasangpinoy.com", // Hotdog Egg Scramble
+                "https://panlasangpinoy.com", // Hotdog Ketchup Rice
+                "https://www.cdo.com", // Fried Luncheon Meat
+                "https://www.cdo.com", // Crispy Luncheon Meat Cubes
+                "https://www.cdo.com", // Luncheon Meat Omelet
+                "https://panlasangpinoy.com", // Crispy Corned Beef
+                "https://panlasangpinoy.com", // Corned Beef and Egg
+                "https://panlasangpinoy.com", // Cornsilog
+                "https://panlasangpinoy.com", // Corned Beef Cabbage
+                "https://panlasangpinoy.com", // Ginisang Sardinas
+                "https://panlasangpinoy.com", // Sardines Omelet
+                "https://panlasangpinoy.com", // Monggo Soup
+                "https://panlasangpinoy.com", // Sweet Monggo
+                "https://panlasangpinoy.com", // Monggo with Pork
+                "https://panlasangpinoy.com", // Monggo with Tuyo
+                "https://panlasangpinoy.com", // Fried Dried Fish
+                "https://panlasangpinoy.com", // Grilled Dried Fish
+                "https://panlasangpinoy.com", // Tuyo with Vinegar
+                "https://panlasangpinoy.com", // Tuyo Garlic Rice
+                "https://panlasangpinoy.com", // Boiled Cabbage
+                "https://panlasangpinoy.com", // Stir-fried Cabbage
+                "https://panlasangpinoy.com", // Cabbage Salad
+                "https://panlasangpinoy.com", // Cabbage Egg Stir-fry
+                "https://panlasangpinoy.com", // Cabbage with Fish Sauce
+                "https://panlasangpinoy.com", // Ginger Tea
+                "https://panlasangpinoy.com", // Salabat
+                "https://panlasangpinoy.com", // Warm Milk
+                "https://panlasangpinoy.com", // Sikwate
+                "https://panlasangpinoy.com", // Tablea Hot Chocolate
+                "https://panlasangpinoy.com", // Simple Champorado
+                "https://panlasangpinoy.com", // Inihaw na Talong
+                "https://panlasangpinoy.com", // Fried Eggplant
+                "https://panlasangpinoy.com", // Boiled Eggplant
+                "https://panlasangpinoy.com", // Ensaladang Talong
+                "https://panlasangpinoy.com" // Adobong Talong
+};
             System.out.println("Welcome to Our Meal Suggestion System!");
             System.out.println("Created by: Group 1");
             System.out.println("");
