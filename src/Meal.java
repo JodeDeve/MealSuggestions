@@ -97,6 +97,93 @@ public class Meal {
         boolean needBudget = true;
         boolean running = true;
 
+        // Menu Variables / Objects
+        int menu = 0;
+        boolean startmenu = true;
+        boolean pass = true;
+        boolean validation = true;
+        String name = "";
+        String password = "";
+
+        System.out.println("Welcome User To Our System ");
+        System.out.println("To Get Started PLs Create An Account First Or Use A Guest Account!");
+        System.out.println("");
+        System.out.println("Which Will You Pick?");
+        System.out.println("[1] Create An Account");
+        System.out.println("[2] Use A Guest Account");
+
+        while (startmenu) { // Start of "startmenu" loop
+            System.out.print("Enter Your Choice: ");
+            if (sc.hasNextInt()) {
+                menu = sc.nextInt();
+                sc.nextLine();
+            } else {
+                System.out.println("\nPls Enter A Digit. Try Again");
+                sc.next();
+                continue;
+            }
+            if (menu == 1) {
+
+                System.out.print("Enter Your Desired Username: ");
+                name = sc.nextLine();
+
+                while (pass) { // Start Of "pass" loop
+                    System.out.print("Enter Your Desired Password: ");
+                    password = sc.nextLine(); // Stores the user input in "password"
+
+                    if (password.length() > 5 && password.length() <= 8) { // If statement for checking if the password length is between 6 and 8 characters
+                        System.out.println("");
+                        pass = false; // Set pas to false to exit the loop
+                    } else {
+                        System.out.println();
+                        System.out.println("Password Should be Only Around 8 Characters");
+                        System.out.println("Please Try Again");
+                    }
+                } // End Of "pass" loop
+                
+                System.out.println("");
+                System.out.println("You have succesfully Created your Account! ");
+                System.out.println("Pls Login Again To Access The Portal ");
+
+                while (validation) { // Start of the "Validation" loop
+                    System.out.println();
+                    System.out.print("Please Enter Your Account Name: ");
+                    String usern = sc.nextLine();
+
+                    if (usern.equalsIgnoreCase(name)) { // If statement for checking if user input matches the username
+                        System.out.println("Account Name Verified! ");
+                        System.out.println();
+                        break;
+                    } else { // Executes when user input is wrong
+                        System.out.println();
+                        System.out.println("Wrong Username Pls Try Again ");
+                    }
+                } // End of validation loop
+
+                do { // Start of loop
+                    System.out.print("Pls Enter Your Password: ");
+                    String passw = sc.nextLine();
+
+                    if (passw.equals(password)) { // If statement for checking if user input matches the password
+                        System.out.println("Password Verified! ");
+                        System.out.println("You May Now Proceed! ");
+                        System.out.println();
+                        break;
+                    } else {  // Executes when user input is wrong
+                        System.out.println();
+                        System.out.println("Wrong Password Pls Try Again ");
+                    }
+                } while (true); // End of "true" loop
+                break;
+
+            } else if (menu == 2) {
+                System.out.println("Welcome Guest To Our System You May Now Proceed!");
+                startmenu = false;
+            } else {
+                System.out.println("\nPls Pick From The Two Choices Only Thank You");
+            }
+        } // End Of "startmenu" loop
+
         System.out.println("=====================================");
         System.out.println("      MEAL SUGGESTION SYSTEM");
         System.out.println("=====================================");
