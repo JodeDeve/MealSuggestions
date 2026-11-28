@@ -1,0 +1,371 @@
+
+import java.util.Scanner;
+
+public class Meal {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // ---------- DATA (parallel arrays) ----------
+        String[] ingNames = {
+            "egg", "rice", "tomato", "onion", "garlic", "hotdog", "sardines",
+            "noodles", "bread", "cheese", "cabbage", "carrot", "potato",
+            "chicken", "corned beef", "soy sauce"
+        };
+        double[] ingPrices = {
+            10, 12, 8, 5, 3, 15, 25,
+            15, 8, 12, 15, 10, 12,
+            45, 40, 3
+        };
+
+        String[] dishNames = {
+            "Fried Egg",
+            "Boiled Egg",
+            "Scrambled Egg",
+            "Onion Omelette",
+            "Tomato Omelette",
+            "Garlic Fried Rice",
+            "Hotdog Fried Rice",
+            "Fried Hotdog",
+            "Sardines Guisado",
+            "Sardines with Egg",
+            "Corned Beef Guisado",
+            "Corned Beef Omelette",
+            "Instant Noodles with Egg",
+            "Noodles with Hotdog and Cabbage",
+            "Egg Sandwich",
+            "Cheese Sandwich",
+            "Chicken Adobo",
+            "Chicken Vegetable Soup",
+            "Sauteed Cabbage and Carrot",
+            "Fried Potatoes",
+            "Potato Omelette"
+        };
+
+        String[][] dishIngs = {
+            {"egg"},
+            {"egg"},
+            {"egg"},
+            {"egg", "onion"},
+            {"egg", "tomato"},
+            {"rice", "garlic"},
+            {"hotdog", "rice", "egg"},
+            {"hotdog"},
+            {"sardines", "garlic", "onion", "tomato"},
+            {"sardines", "egg"},
+            {"corned beef", "onion", "potato"},
+            {"corned beef", "egg"},
+            {"noodles", "egg"},
+            {"noodles", "hotdog", "cabbage"},
+            {"bread", "egg"},
+            {"bread", "cheese"},
+            {"chicken", "soy sauce", "garlic", "onion"},
+            {"chicken", "potato", "carrot", "onion"},
+            {"cabbage", "carrot", "garlic"},
+            {"potato"},
+            {"potato", "egg"}
+        };
+
+        String[] dishSteps = {
+            "Heat oil in a pan, crack the egg in, fry until the white is set.",
+            "Boil the egg in water for about 10 minutes, then peel.",
+            "Beat the egg with a pinch of salt, pour into a hot oiled pan and stir until set.",
+            "Saute chopped onion, pour in beaten egg, cook both sides.",
+            "Saute chopped tomato, pour in beaten egg, cook both sides.",
+            "Saute minced garlic in oil, add rice, stir-fry until hot and lightly browned.",
+            "Fry sliced hotdog, add rice, push aside and scramble the egg, then mix together.",
+            "Slice the hotdog and fry in oil until browned.",
+            "Saute garlic, onion and tomato, add sardines, simmer for a few minutes.",
+            "Saute sardines, pour in beaten egg and cook until set.",
+            "Saute onion, add diced potato until soft, then add corned beef and mix.",
+            "Mix corned beef into beaten egg, fry like an omelette.",
+            "Cook noodles per the pack, stir in the egg while it simmers.",
+            "Fry sliced hotdog, add cabbage, then the cooked noodles; mix well.",
+            "Fry the egg and place it between two slices of bread.",
+            "Place cheese between bread slices and toast in a pan until melted.",
+            "Saute garlic and onion, add chicken, pour soy sauce and a little water, simmer until tender.",
+            "Boil chicken with onion, add potato and carrot, simmer until soft, season with salt.",
+            "Saute garlic, add carrot then cabbage, stir-fry until just tender.",
+            "Slice potato thinly and fry in oil until golden.",
+            "Fry diced potato until soft, pour in beaten egg and cook both sides."
+        };
+
+        // ---------- USER STATE ----------
+        String[] myIngs = new String[20];
+        int myCount = 0;
+        double budget = 0;
+        boolean needBudget = true;
+        boolean running = true;
+
+        System.out.println("=====================================");
+        System.out.println("      MEAL SUGGESTION SYSTEM");
+        System.out.println("=====================================");
+
+        while (running) {
+
+            // ---------- STEP 1: BUDGET ----------
+            if (needBudget) {
+                budget = -1;
+                while (budget <= 0) {
+                    System.out.print("\nHow much is your budget? (P): ");
+                    if (sc.hasNextDouble()) {
+                        budget = sc.nextDouble();
+                        if (budget <= 0) {
+                            System.out.println("Budget must be more than 0.");
+                        }
+                    } else {
+                        sc.next();
+                        System.out.println("Please type a number, like 100.");
+                    }
+                }
+                sc.nextLine(); // clear leftover newline
+                needBudget = false;
+            }
+
+            // ---------- STEP 2: ENTER INGREDIENTS ----------
+            System.out.println("\nType an ingredient and press Enter. Commands:");
+            System.out.println("  list            - show available ingredients");
+            System.out.println("  clear previous  - remove the last ingredient you typed");
+            System.out.println("  clear all       - remove all typed ingredients");
+            System.out.println("  done            - show dishes");
+
+            boolean entering = true;
+            while (entering) {
+                System.out.print("\nIngredient > ");
+                String input = sc.nextLine().trim().toLowerCase();
+
+                if (input.equals("done")) {
+                    if (myCount == 0) {
+                        System.out.println("Add at least one ingredient first.");
+                    } else {
+                        entering = false;
+                    }
+                } else if (input.equals("clear all")) {
+                    myCount = 0;
+                    System.out.println("Cleared all ingredients.");
+                } else if (input.equals("clear previous") || input.equals("clear prev")) {
+                    if (myCount > 0) {
+                        myCount--;
+                        System.out.println("Removed: " + myIngs[myCount]);
+                    } else {
+                        System.out.println("Nothing to remove.");
+                    }
+                } else if (input.equals("list")) {
+                    System.out.println("Available ingredients:");
+                    for (int i = 0; i < ingNames.length; i++) {
+                        System.out.printf("  - %s (P%.2f)%n", ingNames[i], ingPrices[i]);
+                    }
+                } else if (input.equals("")) {
+                    System.out.println("please enter an ingredients");
+                } else {
+                    int found = -1;
+                    for (int i = 0; i < ingNames.length; i++) {
+                        if (ingNames[i].equals(input)) {
+                            found = i;
+                        }
+                    }
+                    if (found == -1) {
+                        System.out.println("\"" + input + "\" is not in my list. Type 'list' to see what I know.");
+                    } else {
+                        boolean duplicate = false;
+                        for (int j = 0; j < myCount; j++) {
+                            if (myIngs[j].equals(input)) {
+                                duplicate = true;
+                            }
+                        }
+                        if (duplicate) {
+                            System.out.println("You already added " + input + ".");
+                        } else if (myCount >= myIngs.length) {
+                            System.out.println("Ingredient list is full.");
+                        } else {
+                            myIngs[myCount] = input;
+                            myCount++;
+                            System.out.println("Added: " + input);
+                        }
+                    }
+                }
+
+                if (entering) {
+                    System.out.print("Your ingredients: ");
+                    if (myCount == 0) {
+                        System.out.print("(none)");
+                    }
+                    for (int i = 0; i < myCount; i++) {
+                        System.out.print(myIngs[i]);
+                        if (i < myCount - 1) {
+                            System.out.print(", ");
+                        }
+                    }
+                    System.out.println();
+                }
+            }
+
+            // ---------- STEP 3: MATCH AND RANK DISHES ----------
+            int totalDishes = dishNames.length;
+            int[] order = new int[totalDishes];
+            int[] score = new int[totalDishes];
+            int[] missingCount = new int[totalDishes];
+            double[] dishCost = new double[totalDishes];
+            int resultCount = 0;
+
+            for (int d = 0; d < totalDishes; d++) {
+                int matched = 0;
+                double cost = 0;
+                for (int k = 0; k < dishIngs[d].length; k++) {
+                    String ing = dishIngs[d][k];
+                    for (int m = 0; m < myCount; m++) {
+                        if (myIngs[m].equals(ing)) {
+                            matched++;
+                        }
+                    }
+                    for (int p = 0; p < ingNames.length; p++) {
+                        if (ingNames[p].equals(ing)) {
+                            cost = cost + ingPrices[p];
+                        }
+                    }
+                }
+                int missing = dishIngs[d].length - matched;
+                dishCost[d] = cost;
+                missingCount[d] = missing;
+
+                if (matched > 0) {
+                    // lower score = better: affordable first, then fewest missing, then most matched
+                    int overBudgetPenalty = 0;
+                    if (cost > budget) {
+                        overBudgetPenalty = 1000;
+                    }
+                    score[d] = overBudgetPenalty + (missing * 10) - matched;
+                    order[resultCount] = d;
+                    resultCount++;
+                }
+            }
+
+            // insertion sort by score (keeps original order for ties)
+            for (int i = 1; i < resultCount; i++) {
+                int key = order[i];
+                int j = i - 1;
+                while (j >= 0 && score[order[j]] > score[key]) {
+                    order[j + 1] = order[j];
+                    j--;
+                }
+                order[j + 1] = key;
+            }
+
+            if (resultCount == 0) {
+                System.out.println("\nNo dishes match. Try adding more ingredients.");
+            }
+
+            // ---------- STEP 4: SHOW RESULTS (5 at a time) ----------
+            int start = 0;
+            boolean showPage = true;
+            boolean viewing = resultCount > 0;
+
+            while (viewing) {
+                int end = start + 5;
+                if (end > resultCount) {
+                    end = resultCount;
+                }
+
+                if (showPage) {
+                    System.out.println("\n=====================================");
+                    System.out.printf("Dishes %d-%d of %d  |  Budget: P%.2f%n", start + 1, end, resultCount, budget);
+                    System.out.println("=====================================");
+
+                    for (int i = start; i < end; i++) {
+                        int d = order[i];
+                        System.out.println("\n" + (i + 1) + ". " + dishNames[d]);
+
+                        if (missingCount[d] == 0) {
+                            System.out.println("   You have everything for this!");
+                        } else {
+                            System.out.print("   Missing: ");
+                            boolean first = true;
+                            for (int k = 0; k < dishIngs[d].length; k++) {
+                                boolean have = false;
+                                for (int m = 0; m < myCount; m++) {
+                                    if (myIngs[m].equals(dishIngs[d][k])) {
+                                        have = true;
+                                    }
+                                }
+                                if (!have) {
+                                    if (!first) {
+                                        System.out.print(", ");
+                                    }
+                                    System.out.print(dishIngs[d][k]);
+                                    first = false;
+                                }
+                            }
+                            System.out.println();
+                        }
+
+                        System.out.println("   Ingredients:");
+                        for (int k = 0; k < dishIngs[d].length; k++) {
+                            double price = 0;
+                            for (int p = 0; p < ingNames.length; p++) {
+                                if (ingNames[p].equals(dishIngs[d][k])) {
+                                    price = ingPrices[p];
+                                }
+                            }
+                            boolean have = false;
+                            for (int m = 0; m < myCount; m++) {
+                                if (myIngs[m].equals(dishIngs[d][k])) {
+                                    have = true;
+                                }
+                            }
+                            String tag = "";
+                            if (have) {
+                                tag = "  (you have this)";
+                            }
+                            System.out.printf("     - %-12s P%6.2f%s%n", dishIngs[d][k], price, tag);
+                        }
+
+                        System.out.printf("   Total cost: P%.2f%n", dishCost[d]);
+                        double left = budget - dishCost[d];
+                        if (left >= 0) {
+                            System.out.printf("   Budget left: P%.2f%n", left);
+                        } else {
+                            System.out.printf("   OVER BUDGET by P%.2f%n", -left);
+                        }
+                        System.out.println("   How to: " + dishSteps[d]);
+                    }
+                    showPage = false;
+                }
+
+                boolean moreAvailable = end < resultCount;
+                System.out.println("\n-------------------------------------");
+                if (moreAvailable) {
+                    System.out.println("[M] View more dishes");
+                }
+                System.out.println("[A] Add / clear ingredients");
+                System.out.println("[B] Change budget");
+                System.out.println("[X] Exit");
+                System.out.print("Choice: ");
+                String choice = sc.nextLine().trim().toLowerCase();
+
+                if (choice.equals("m")) {
+                    if (moreAvailable) {
+                        start = end;
+                        showPage = true;
+                    } else {
+                        System.out.println("No more dishes to show.");
+                    }
+                } else if (choice.equals("a")) {
+                    viewing = false;
+                } else if (choice.equals("b")) {
+                    needBudget = true;
+                    viewing = false;
+                } else if (choice.equals("x")) {
+                    running = false;
+                    viewing = false;
+                } else {
+                    System.out.println("Invalid choice.");
+                }
+            }
+
+            // if there were no results, loop back to ingredient entry (list is kept so they can clear it)
+        }
+
+        System.out.println("\nThanks for using the Meal Suggestion System. Eat well!");
+        sc.close();
+    }
+}
