@@ -97,6 +97,166 @@ public class Meal {
         boolean needBudget = true;
         boolean running = true;
 
+        // Menu Variables / Objects
+        int menu = 0;
+        boolean startmenu = true;
+        boolean pass = true;
+        boolean validation = true;
+        String name = "";
+        String password = "";
+
+        
+        // PROJECT DETAILS
+
+        System.out.println();
+        System.out.println("========================================");
+        System.out.println("             PROJECT DETAILS            ");
+        System.out.println("========================================");
+        System.out.println();
+        System.out.println("Created By: Group 1");
+        System.out.println();
+        System.out.println("Contributors:");
+        System.out.println("  > Gile");
+        System.out.println("  > Jode");
+        System.out.println("  > Jeorge");
+        System.out.println("  > Magalacsan");
+        System.out.println("  > Vargas");
+        System.out.println();
+        System.out.println("----------------------------------------");
+        System.out.println("                TOOLS USED              ");
+        System.out.println("----------------------------------------");
+        System.out.println();
+        System.out.println("  > Java");
+        System.out.println("  > Visual Studio Code");
+        System.out.println("  > GitHub");
+        System.out.println();
+        System.out.println("========================================");
+        System.out.println();
+
+        System.out.println("========================================");
+        System.out.println("          WELCOME TO OUR SYSTEM");
+        System.out.println("========================================");
+        System.out.println();
+        System.out.println("                MAIN MENU               ");
+        System.out.println();
+        System.out.println("       [1] Create an Account");
+        System.out.println("       [2] Continue as Guest");
+        System.out.println();
+        System.out.println("========================================");
+
+        while (startmenu) {
+
+            System.out.print("Enter Your Choice: ");
+
+            if (sc.hasNextInt()) {
+                menu = sc.nextInt();
+                sc.nextLine();
+            } else {
+                System.out.println("\nInvalid Input! Please Enter A Digit.");
+                sc.next();
+                continue;
+            }
+
+            if (menu == 1) {
+
+                System.out.println();
+                System.out.println("========================================");
+                System.out.println("             CREATE ACCOUNT             ");
+                System.out.println("========================================");
+                System.out.println();
+
+                System.out.print("Enter Your Desired Username: ");
+                name = sc.nextLine();
+
+                while (pass) {
+
+                    System.out.print("Enter Your Desired Password: ");
+                    password = sc.nextLine();
+
+                    if (password.length() > 5 && password.length() <= 8) {
+                        System.out.println();
+                        pass = false;
+                    } else {
+                        System.out.println();
+                        System.out.println("Password Must Be 6-8 Characters Only.");
+                        System.out.println("Please Try Again.");
+                        System.out.println();
+                    }
+                }
+
+                System.out.println();
+                System.out.println("----------------------------------------");
+                System.out.println("       ACCOUNT CREATED SUCCESSFULLY!    ");
+                System.out.println("----------------------------------------");
+                System.out.println();
+                System.out.println("Please Login To Access The Portal.");
+
+                System.out.println();
+                System.out.println("========================================");
+                System.out.println("                  LOGIN                 ");
+                System.out.println("========================================");
+
+                while (validation) {
+
+                    System.out.println();
+                    System.out.print("Enter Your Account Name: ");
+                    String usern = sc.nextLine();
+
+                    if (usern.equalsIgnoreCase(name)) {
+                        System.out.println();
+                        System.out.println("Account Name Verified!");
+                        break;
+                    } else {
+                        System.out.println();
+                        System.out.println("Incorrect Username. Please Try Again.");
+                    }
+                }
+
+                do {
+
+                    System.out.print("Enter Your Password: ");
+                    String passw = sc.nextLine();
+
+                    if (passw.equals(password)) {
+                        System.out.println();
+                        System.out.println("----------------------------------------");
+                        System.out.println("          LOGIN SUCCESSFUL!             ");
+                        System.out.println("----------------------------------------");
+                        System.out.println();
+                        System.out.println("You May Now Proceed!");
+                        System.out.println();
+                        break;
+                    } else {
+                        System.out.println();
+                        System.out.println("Incorrect Password. Please Try Again.");
+                        System.out.println();
+                    }
+
+                } while (true);
+
+                break;
+
+            } else if (menu == 2) {
+
+                System.out.println();
+                System.out.println("========================================");
+                System.out.println("           WELCOME, GUEST USER!         ");
+                System.out.println("========================================");
+                System.out.println();
+                System.out.println("You May Now Proceed!");
+                System.out.println();
+
+                startmenu = false;
+
+            } else {
+
+                System.out.println();
+                System.out.println("Invalid Choice! Please Select 1 or 2.");
+                System.out.println();
+            }
+
+        }
+
         System.out.println("=====================================");
         System.out.println("      MEAL SUGGESTION SYSTEM");
         System.out.println("=====================================");
