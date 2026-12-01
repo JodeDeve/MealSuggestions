@@ -8,14 +8,95 @@ public class Meal {
 
         // ---------- DATA  ----------
         String[] ingNames = {
-            "egg", "rice", "tomato", "onion", "garlic", "hotdog", "sardines",
-            "noodles", "bread", "cheese", "cabbage", "carrot", "potato",
-            "chicken", "corned beef", "soy sauce"
+            "egg",
+            "rice",
+            "tomato",
+            "onion",
+            "garlic",
+            "hotdog",
+            "sardines",
+            "noodles",
+            "bread",
+            "cheese",
+            "cabbage",
+            "carrot",
+            "potato",
+            "chicken",
+            "corned beef",
+            "soy sauce",
+            "oil",
+            "salt",
+            "pepper",
+            "vinegar",
+            "fish sauce",
+            "sugar",
+            "calamansi",
+            "banana",
+            "oats",
+            "milk",
+            "butter",
+            "margarine",
+            "mayonnaise",
+            "canned tuna",
+            "luncheon meat",
+            "tocino",
+            "pork",
+            "ground pork",
+            "mung beans",
+            "dried fish",
+            "eggplant",
+            "squash",
+            "pechay",
+            "malunggay",
+            "ginger",
+            "spring onion",
+            "ketchup"
+
         };
         double[] ingPrices = {
-            10, 12, 8, 5, 3, 15, 25,
-            15, 8, 12, 15, 10, 12,
-            45, 40, 3
+            10, // egg
+            55, // rice
+            8, // tomato
+            15, // onion
+            10, // garlic
+            15, // hotdog
+            25, // sardines
+            15, // noodles
+            8, // bread
+            12, // cheese
+            15, // cabbage
+            10, // carrot
+            12, // potato
+            45, // chicken
+            40, // corned beef
+            3, // soy sauce
+            5, // oil
+            10, // salt
+            5, // pepper
+            10, // vinegar
+            15, // fish sauce
+            20, // sugar
+            5, // calamansi
+            15, // banana
+            40, // oats
+            15, // milk
+            56, // butter
+            20, // margarine
+            15, // mayonnaise
+            35, // canned tuna
+            56, // luncheon meat
+            62, // tocino
+            75, // pork
+            189, // ground pork
+            30, // munggo beans
+            15, // dried fish
+            10, // eggplant
+            15, // squash
+            10, // pechay
+            5, // malunggay
+            3, // ginger
+            5, // spring onion
+            5 // ketchup
         };
 
         String[] dishNames = {
@@ -39,9 +120,42 @@ public class Meal {
             "Chicken Vegetable Soup",
             "Sauteed Cabbage and Carrot",
             "Fried Potatoes",
-            "Potato Omelette"
-        };
+            "Potato Omelette",
+            // Additional recipes
 
+            "Tuna Fried Rice",
+            "Tuna Sandwich",
+            "Tuna Omelette",
+            "Luncheon Meat Fried Rice",
+            "Luncheon Meat Sandwich",
+            "Hotdog Sandwich",
+            "Egg and Tomato Rice",
+            "Egg and Cabbage Stir-Fry",
+            "Garlic Egg Rice",
+            "Sardines Fried Rice",
+            "Sardines with Cabbage",
+            "Eggplant Omelette",
+            "Fried Eggplant",
+            "Squash with Egg",
+            "Ginisang Pechay",
+            "Munggo Guisado",
+            "Munggo with Dried Fish",
+            "Pork Adobo",
+            "Chicken with Ginger",
+            "Chicken and Cabbage Stir-Fry",
+            "Tocino Fried Rice",
+            "Dried Fish and Rice",
+            "Banana and Oatmeal",
+            "Buttered Garlic Bread",
+            "Calamansi Juice",
+            "Ginisang Malunggay",
+            "Ground Pork with Potato",
+            "Tuna with Egg",
+            "Sardines with Tomato",
+            "Pork and Cabbage Stir-Fry",
+            "Chicken Fried Rice"
+
+        };
         String[][] dishIngs = {
             {"egg"},
             {"egg"},
@@ -63,9 +177,42 @@ public class Meal {
             {"chicken", "potato", "carrot", "onion"},
             {"cabbage", "carrot", "garlic"},
             {"potato"},
-            {"potato", "egg"}
-        };
+            {"potato", "egg"},
+            // Additional recipes
 
+            {"rice", "canned tuna", "garlic"},
+            {"bread", "canned tuna", "mayonnaise"},
+            {"egg", "canned tuna", "onion"},
+            {"rice", "luncheon meat", "garlic"},
+            {"bread", "luncheon meat"},
+            {"bread", "hotdog", "ketchup"},
+            {"rice", "egg", "tomato"},
+            {"egg", "cabbage", "garlic"},
+            {"rice", "egg", "garlic"},
+            {"rice", "sardines", "garlic"},
+            {"sardines", "cabbage", "onion"},
+            {"egg", "eggplant"},
+            {"eggplant", "salt"},
+            {"squash", "egg", "garlic"},
+            {"pechay", "garlic", "onion"},
+            {"mung beans", "garlic", "onion"},
+            {"mung beans", "dried fish", "garlic"},
+            {"pork", "soy sauce", "vinegar", "garlic"},
+            {"chicken", "ginger", "onion"},
+            {"chicken", "cabbage", "garlic"},
+            {"rice", "tocino", "garlic"},
+            {"dried fish", "rice"},
+            {"banana", "oats", "milk"},
+            {"bread", "butter", "garlic"},
+            {"calamansi", "sugar"},
+            {"malunggay", "garlic", "onion"},
+            {"ground pork", "potato", "onion"},
+            {"canned tuna", "egg"},
+            {"sardines", "tomato", "onion"},
+            {"pork", "cabbage", "garlic"},
+            {"rice", "chicken", "garlic"}
+
+        };
         String[] dishSteps = {
             "Heat oil in a pan, crack the egg in, fry until the white is set.",
             "Boil the egg in water for about 10 minutes, then peel.",
@@ -87,7 +234,41 @@ public class Meal {
             "Boil chicken with onion, add potato and carrot, simmer until soft, season with salt.",
             "Saute garlic, add carrot then cabbage, stir-fry until just tender.",
             "Slice potato thinly and fry in oil until golden.",
-            "Fry diced potato until soft, pour in beaten egg and cook both sides."
+            "Fry diced potato until soft, pour in beaten egg and cook both sides.",
+            // Additional recipes
+
+            "Saute garlic, add canned tuna and cooked rice, then stir-fry until hot.",
+            "Mix canned tuna with mayonnaise, spread on bread, and serve.",
+            "Mix canned tuna with beaten egg and chopped onion, then fry until cooked.",
+            "Fry sliced luncheon meat, add garlic and rice, then stir-fry.",
+            "Fry luncheon meat and place it between slices of bread.",
+            "Fry the hotdog, place it in bread, and add ketchup.",
+            "Saute tomato, add beaten egg, then serve with rice.",
+            "Saute garlic, add cabbage, then stir in beaten egg until cooked.",
+            "Saute garlic, add cooked rice and egg, then stir-fry until hot.",
+            "Saute garlic, add sardines and cooked rice, then mix well.",
+            "Saute onion, add sardines and cabbage, then simmer until tender.",
+            "Slice eggplant, dip in beaten egg, and fry until cooked.",
+            "Slice eggplant, season with salt, and fry until tender.",
+            "Saute garlic, add diced squash and a little water, then add egg and cook.",
+            "Saute garlic and onion, add pechay, and cook until tender.",
+            "Boil mung beans until soft, then saute garlic and onion and add the beans.",
+            "Cook mung beans until soft, saute garlic, add dried fish and mung beans.",
+            "Saute garlic, add pork, soy sauce and vinegar, then simmer until tender.",
+            "Saute ginger and onion, add chicken and water, then simmer until cooked.",
+            "Saute garlic, add chicken and cabbage, then cook until tender.",
+            "Fry tocino until cooked, add garlic and rice, then stir-fry.",
+            "Fry dried fish until cooked and serve with rice.",
+            "Cook oats with milk, then add sliced banana.",
+            "Mix minced garlic with butter, spread on bread, and toast in a pan.",
+            "Mix calamansi juice with water and sugar, then stir until dissolved.",
+            "Saute garlic and onion, add malunggay leaves, and cook until tender.",
+            "Saute onion, add ground pork and diced potato, then cook thoroughly.",
+            "Saute canned tuna, add beaten egg, and cook until the egg is set.",
+            "Saute onion, add sardines and tomato, then simmer until soft.",
+            "Saute garlic, add pork and cabbage, then stir-fry until cooked.",
+            "Saute garlic, add chicken pieces and cooked rice, then stir-fry until hot."
+
         };
 
         // ---------- USER STATE ----------
@@ -105,9 +286,7 @@ public class Meal {
         String name = "";
         String password = "";
 
-        
         // PROJECT DETAILS
-
         System.out.println();
         System.out.println("========================================");
         System.out.println("             PROJECT DETAILS            ");
@@ -140,7 +319,6 @@ public class Meal {
         System.out.println("                MAIN MENU               ");
         System.out.println();
         System.out.println("       [1] Create an Account");
-        System.out.println("       [2] Continue as Guest");
         System.out.println();
         System.out.println("========================================");
 
@@ -189,7 +367,7 @@ public class Meal {
                 System.out.println("       ACCOUNT CREATED SUCCESSFULLY!    ");
                 System.out.println("----------------------------------------");
                 System.out.println();
-                System.out.println("Please Login To Access The Portal.");
+                System.out.println("Please Login ");
 
                 System.out.println();
                 System.out.println("========================================");
@@ -225,6 +403,8 @@ public class Meal {
                         System.out.println();
                         System.out.println("You May Now Proceed!");
                         System.out.println();
+                        System.out.println("Welcome! " + name);
+                        System.out.println();
                         break;
                     } else {
                         System.out.println();
@@ -236,22 +416,10 @@ public class Meal {
 
                 break;
 
-            } else if (menu == 2) {
-
-                System.out.println();
-                System.out.println("========================================");
-                System.out.println("           WELCOME, GUEST USER!         ");
-                System.out.println("========================================");
-                System.out.println();
-                System.out.println("You May Now Proceed!");
-                System.out.println();
-
-                startmenu = false;
-
             } else {
 
                 System.out.println();
-                System.out.println("Invalid Choice! Please Select 1 or 2.");
+                System.out.println("Invalid Choice! Please Select 1");
                 System.out.println();
             }
 
@@ -291,7 +459,7 @@ public class Meal {
 
             boolean entering = true;
             while (entering) {
-                System.out.print("\nIngredient > ");
+                System.out.print("\nIngredients that are common > ");
                 String input = sc.nextLine().trim().toLowerCase();
 
                 if (input.equals("done")) {
@@ -427,7 +595,7 @@ public class Meal {
 
                 if (showPage) {
                     System.out.println("\n=====================================");
-                    System.out.printf("Dishes %d-%d of %d  |  Budget: P%.2f%n", start + 1, end, resultCount, budget);
+                    System.out.println("Dishes " + (start + 1) + "-" + end + " of " + resultCount + "  |  Budget: P" + budget);
                     System.out.println("=====================================");
 
                     for (int i = start; i < end; i++) {
@@ -475,15 +643,15 @@ public class Meal {
                             if (have) {
                                 tag = "  (you have this)";
                             }
-                            System.out.printf("     - %-12s P%6.2f%s%n", dishIngs[d][k], price, tag);
+                            System.out.println("     - " + dishIngs[d][k] + "  P" + price + tag);
                         }
 
-                        System.out.printf("   Total cost: P%.2f%n", dishCost[d]);
+                        System.out.println("   Total cost: P" + dishCost[d]);
                         double left = budget - dishCost[d];
                         if (left >= 0) {
-                            System.out.printf("   Budget left: P%.2f%n", left);
+                            System.out.println("   Budget left: P" + left);
                         } else {
-                            System.out.printf("   OVER BUDGET by P%.2f%n", -left);
+                            System.out.println("   OVER BUDGET by P" + (-left));
                         }
                         System.out.println("   How to: " + dishSteps[d]);
                     }
