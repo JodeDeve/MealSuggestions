@@ -6,7 +6,7 @@ public class Meal {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        // ---------- DATA (parallel arrays) ----------
+        // ---------- DATA  ----------
         String[] ingNames = {
             "egg", "rice", "tomato", "onion", "garlic", "hotdog", "sardines",
             "noodles", "bread", "cheese", "cabbage", "carrot", "potato",
@@ -199,8 +199,7 @@ public class Meal {
                     System.out.println();
                 }
             }
-
-            // ---------- STEP 3: MATCH AND RANK DISHES ----------
+            //MATCH AND RANK DISHES  
             int totalDishes = dishNames.length;
             int[] order = new int[totalDishes];
             int[] score = new int[totalDishes];
