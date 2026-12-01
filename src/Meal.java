@@ -134,7 +134,7 @@ public class Meal {
         System.out.println();
 
         System.out.println("========================================");
-        System.out.println("               OUR SYSTEM              ");
+        System.out.println("          WELCOME TO OUR SYSTEM");
         System.out.println("========================================");
         System.out.println();
         System.out.println("                MAIN MENU               ");
