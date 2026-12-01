@@ -106,19 +106,45 @@ public class Meal {
         String password = "";
 
         
+        // PROJECT DETAILS
+
         System.out.println();
         System.out.println("========================================");
-        System.out.println("         WELCOME TO OUR SYSTEM!");
+        System.out.println("             PROJECT DETAILS            ");
         System.out.println("========================================");
         System.out.println();
-        System.out.println("               MAIN MENU                ");
+        System.out.println("Created By: Group 1");
+        System.out.println();
+        System.out.println("Contributors:");
+        System.out.println("  > Gile");
+        System.out.println("  > Jode");
+        System.out.println("  > Jeorge");
+        System.out.println("  > Magalacsan");
+        System.out.println("  > Vargas");
+        System.out.println();
+        System.out.println("----------------------------------------");
+        System.out.println("                TOOLS USED              ");
+        System.out.println("----------------------------------------");
+        System.out.println();
+        System.out.println("  > Java");
+        System.out.println("  > Visual Studio Code");
+        System.out.println("  > GitHub");
+        System.out.println();
+        System.out.println("========================================");
+        System.out.println();
+
+        System.out.println("========================================");
+        System.out.println("               OUR SYSTEM              ");
+        System.out.println("========================================");
+        System.out.println();
+        System.out.println("                MAIN MENU               ");
         System.out.println();
         System.out.println("       [1] Create an Account");
         System.out.println("       [2] Continue as Guest");
         System.out.println();
         System.out.println("========================================");
 
-        while (startmenu) { // Start of "startmenu" loop
+        while (startmenu) {
 
             System.out.print("Enter Your Choice: ");
 
@@ -133,7 +159,6 @@ public class Meal {
 
             if (menu == 1) {
 
-                // ACCOUNT CREATION
                 System.out.println();
                 System.out.println("========================================");
                 System.out.println("             CREATE ACCOUNT             ");
@@ -143,7 +168,7 @@ public class Meal {
                 System.out.print("Enter Your Desired Username: ");
                 name = sc.nextLine();
 
-                while (pass) { // Start of "pass" loop
+                while (pass) {
 
                     System.out.print("Enter Your Desired Password: ");
                     password = sc.nextLine();
@@ -164,15 +189,14 @@ public class Meal {
                 System.out.println("       ACCOUNT CREATED SUCCESSFULLY!    ");
                 System.out.println("----------------------------------------");
                 System.out.println();
-                System.out.println("Please Login To Access The System.");
+                System.out.println("Please Login To Access The Portal.");
 
-                // LOGIN VALIDATION
                 System.out.println();
                 System.out.println("========================================");
                 System.out.println("                  LOGIN                 ");
                 System.out.println("========================================");
 
-                while (validation) { // Start of validation loop
+                while (validation) {
 
                     System.out.println();
                     System.out.print("Enter Your Account Name: ");
@@ -188,7 +212,7 @@ public class Meal {
                     }
                 }
 
-                do { // Start of password validation loop
+                do {
 
                     System.out.print("Enter Your Password: ");
                     String passw = sc.nextLine();
@@ -214,7 +238,6 @@ public class Meal {
 
             } else if (menu == 2) {
 
-                // GUEST ACCESS
                 System.out.println();
                 System.out.println("========================================");
                 System.out.println("           WELCOME, GUEST USER!         ");
@@ -232,7 +255,7 @@ public class Meal {
                 System.out.println();
             }
 
-        } // End of "startmenu" loop
+        }
 
         System.out.println("=====================================");
         System.out.println("      MEAL SUGGESTION SYSTEM");
