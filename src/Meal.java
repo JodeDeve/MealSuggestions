@@ -105,84 +105,134 @@ public class Meal {
         String name = "";
         String password = "";
 
-        System.out.println("Welcome User To Our System ");
-        System.out.println("To Get Started PLs Create An Account First Or Use A Guest Account!");
-        System.out.println("");
-        System.out.println("Which Will You Pick?");
-        System.out.println("[1] Create An Account");
-        System.out.println("[2] Use A Guest Account");
+        
+        System.out.println();
+        System.out.println("========================================");
+        System.out.println("         WELCOME TO OUR SYSTEM!");
+        System.out.println("========================================");
+        System.out.println();
+        System.out.println("               MAIN MENU                ");
+        System.out.println();
+        System.out.println("       [1] Create an Account");
+        System.out.println("       [2] Continue as Guest");
+        System.out.println();
+        System.out.println("========================================");
 
         while (startmenu) { // Start of "startmenu" loop
+
             System.out.print("Enter Your Choice: ");
+
             if (sc.hasNextInt()) {
                 menu = sc.nextInt();
                 sc.nextLine();
             } else {
-                System.out.println("\nPls Enter A Digit. Try Again");
+                System.out.println("\nInvalid Input! Please Enter A Digit.");
                 sc.next();
                 continue;
             }
+
             if (menu == 1) {
+
+                // ACCOUNT CREATION
+                System.out.println();
+                System.out.println("========================================");
+                System.out.println("             CREATE ACCOUNT             ");
+                System.out.println("========================================");
+                System.out.println();
 
                 System.out.print("Enter Your Desired Username: ");
                 name = sc.nextLine();
 
-                while (pass) { // Start Of "pass" loop
-                    System.out.print("Enter Your Desired Password: ");
-                    password = sc.nextLine(); // Stores the user input in "password"
+                while (pass) { // Start of "pass" loop
 
-                    if (password.length() > 5 && password.length() <= 8) { // If statement for checking if the password length is between 6 and 8 characters
-                        System.out.println("");
-                        pass = false; // Set pas to false to exit the loop
+                    System.out.print("Enter Your Desired Password: ");
+                    password = sc.nextLine();
+
+                    if (password.length() > 5 && password.length() <= 8) {
+                        System.out.println();
+                        pass = false;
                     } else {
                         System.out.println();
-                        System.out.println("Password Should be Only Around 8 Characters");
-                        System.out.println("Please Try Again");
+                        System.out.println("Password Must Be 6-8 Characters Only.");
+                        System.out.println("Please Try Again.");
+                        System.out.println();
                     }
-                } // End Of "pass" loop
-                
-                System.out.println("");
-                System.out.println("You have succesfully Created your Account! ");
-                System.out.println("Pls Login Again To Access The Portal ");
+                }
 
-                while (validation) { // Start of the "Validation" loop
+                System.out.println();
+                System.out.println("----------------------------------------");
+                System.out.println("       ACCOUNT CREATED SUCCESSFULLY!    ");
+                System.out.println("----------------------------------------");
+                System.out.println();
+                System.out.println("Please Login To Access The System.");
+
+                // LOGIN VALIDATION
+                System.out.println();
+                System.out.println("========================================");
+                System.out.println("                  LOGIN                 ");
+                System.out.println("========================================");
+
+                while (validation) { // Start of validation loop
+
                     System.out.println();
-                    System.out.print("Please Enter Your Account Name: ");
+                    System.out.print("Enter Your Account Name: ");
                     String usern = sc.nextLine();
 
-                    if (usern.equalsIgnoreCase(name)) { // If statement for checking if user input matches the username
-                        System.out.println("Account Name Verified! ");
+                    if (usern.equalsIgnoreCase(name)) {
                         System.out.println();
+                        System.out.println("Account Name Verified!");
                         break;
-                    } else { // Executes when user input is wrong
+                    } else {
                         System.out.println();
-                        System.out.println("Wrong Username Pls Try Again ");
+                        System.out.println("Incorrect Username. Please Try Again.");
                     }
-                } // End of validation loop
+                }
 
-                do { // Start of loop
-                    System.out.print("Pls Enter Your Password: ");
+                do { // Start of password validation loop
+
+                    System.out.print("Enter Your Password: ");
                     String passw = sc.nextLine();
 
-                    if (passw.equals(password)) { // If statement for checking if user input matches the password
-                        System.out.println("Password Verified! ");
-                        System.out.println("You May Now Proceed! ");
+                    if (passw.equals(password)) {
+                        System.out.println();
+                        System.out.println("----------------------------------------");
+                        System.out.println("          LOGIN SUCCESSFUL!             ");
+                        System.out.println("----------------------------------------");
+                        System.out.println();
+                        System.out.println("You May Now Proceed!");
                         System.out.println();
                         break;
-                    } else {  // Executes when user input is wrong
+                    } else {
                         System.out.println();
-                        System.out.println("Wrong Password Pls Try Again ");
+                        System.out.println("Incorrect Password. Please Try Again.");
+                        System.out.println();
                     }
-                } while (true); // End of "true" loop
+
+                } while (true);
+
                 break;
 
             } else if (menu == 2) {
-                System.out.println("Welcome Guest To Our System You May Now Proceed!");
+
+                // GUEST ACCESS
+                System.out.println();
+                System.out.println("========================================");
+                System.out.println("           WELCOME, GUEST USER!         ");
+                System.out.println("========================================");
+                System.out.println();
+                System.out.println("You May Now Proceed!");
+                System.out.println();
+
                 startmenu = false;
+
             } else {
-                System.out.println("\nPls Pick From The Two Choices Only Thank You");
+
+                System.out.println();
+                System.out.println("Invalid Choice! Please Select 1 or 2.");
+                System.out.println();
             }
-        } // End Of "startmenu" loop
+
+        } // End of "startmenu" loop
 
         System.out.println("=====================================");
         System.out.println("      MEAL SUGGESTION SYSTEM");
