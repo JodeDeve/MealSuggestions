@@ -481,7 +481,7 @@ public class Meal {
                 } else if (input.equals("list")) {
                     System.out.println("Available ingredients:");
                     for (int i = 0; i < ingNames.length; i++) {
-                        System.out.printf("  - %s (P%.2f)%n", ingNames[i], ingPrices[i]);
+                        System.out.println("  - " + ingNames[i] + " (P" + ingPrices[i] + ")");
                     }
                 } else if (input.equals("")) {
                     System.out.println("please enter an ingredients");
@@ -527,81 +527,79 @@ public class Meal {
                     System.out.println();
                 }
             }
-            //MATCH AND RANK DISHES  
+            // ---------- MATCH DISHES 
             int totalDishes = dishNames.length;
-            int[] order = new int[totalDishes];
-            int[] score = new int[totalDishes];
+            int[] matchList = new int[totalDishes];   // dish numbers that match
             int[] missingCount = new int[totalDishes];
             double[] dishCost = new double[totalDishes];
             int resultCount = 0;
 
+            // go through every dish
             for (int d = 0; d < totalDishes; d++) {
                 int matched = 0;
                 double cost = 0;
+
+                // go through every ingredient of this dish
                 for (int k = 0; k < dishIngs[d].length; k++) {
                     String ing = dishIngs[d][k];
+
+                    // does the student have it?
+                    boolean found = false;
                     for (int m = 0; m < myCount; m++) {
                         if (myIngs[m].equals(ing)) {
-                            matched++;
+                            found = true;
                         }
                     }
+                    if (found) {
+                        matched++;
+                    }
+
+                    // add its price to the dish cost
                     for (int p = 0; p < ingNames.length; p++) {
                         if (ingNames[p].equals(ing)) {
                             cost = cost + ingPrices[p];
                         }
                     }
                 }
-                int missing = dishIngs[d].length - matched;
-                dishCost[d] = cost;
-                missingCount[d] = missing;
 
+                missingCount[d] = dishIngs[d].length - matched;
+                dishCost[d] = cost;
+
+                // keep the dish if at least 1 ingredient matches
                 if (matched > 0) {
-                    // lower score = better: affordable first, then fewest missing, then most matched
-                    int overBudgetPenalty = 0;
-                    if (cost > budget) {
-                        overBudgetPenalty = 1000;
-                    }
-                    score[d] = overBudgetPenalty + (missing * 10) - matched;
-                    order[resultCount] = d;
+                    matchList[resultCount] = d;
                     resultCount++;
                 }
-            }
-
-            // insertion sort by score (keeps original order for ties)
-            for (int i = 1; i < resultCount; i++) {
-                int key = order[i];
-                int j = i - 1;
-                while (j >= 0 && score[order[j]] > score[key]) {
-                    order[j + 1] = order[j];
-                    j--;
-                }
-                order[j + 1] = key;
             }
 
             if (resultCount == 0) {
                 System.out.println("\nNo dishes match. Try adding more ingredients.");
             }
 
-            // ---------- STEP 4: SHOW RESULTS (5 at a time) ----------
+            // ---------- SHOW RESULTS (5 at a time) ----------
             int start = 0;
             boolean showPage = true;
             boolean viewing = resultCount > 0;
 
             while (viewing) {
+
+                // figure out where this page ends
                 int end = start + 5;
                 if (end > resultCount) {
                     end = resultCount;
                 }
 
+                // show the page
                 if (showPage) {
                     System.out.println("\n=====================================");
                     System.out.println("Dishes " + (start + 1) + "-" + end + " of " + resultCount + "  |  Budget: P" + budget);
                     System.out.println("=====================================");
 
                     for (int i = start; i < end; i++) {
-                        int d = order[i];
+                        int d = matchList[i];
                         System.out.println("\n" + (i + 1) + ". " + dishNames[d]);
 
+                        // missing ingredients
                         if (missingCount[d] == 0) {
                             System.out.println("   You have everything for this!");
                         } else {
@@ -625,6 +623,7 @@ public class Meal {
                             System.out.println();
                         }
 
+                        // ingredients with prices
                         System.out.println("   Ingredients:");
                         for (int k = 0; k < dishIngs[d].length; k++) {
                             double price = 0;
@@ -646,6 +645,7 @@ public class Meal {
                             System.out.println("     - " + dishIngs[d][k] + "  P" + price + tag);
                         }
 
+                        // cost and budget
                         System.out.println("   Total cost: P" + dishCost[d]);
                         double left = budget - dishCost[d];
                         if (left >= 0) {
@@ -653,11 +653,13 @@ public class Meal {
                         } else {
                             System.out.println("   OVER BUDGET by P" + (-left));
                         }
+
                         System.out.println("   How to: " + dishSteps[d]);
                     }
                     showPage = false;
                 }
 
+                // menu
                 boolean moreAvailable = end < resultCount;
                 System.out.println("\n-------------------------------------");
                 if (moreAvailable) {
@@ -671,7 +673,7 @@ public class Meal {
 
                 if (choice.equals("m")) {
                     if (moreAvailable) {
-                        start = end;
+                        start = end;      // go to the next 5
                         showPage = true;
                     } else {
                         System.out.println("No more dishes to show.");
@@ -688,8 +690,6 @@ public class Meal {
                     System.out.println("Invalid choice.");
                 }
             }
-
-            // if there were no results, loop back to ingredient entry (list is kept so they can clear it)
         }
 
         System.out.println("\nThanks for using the Meal Suggestion System. Eat well!");
